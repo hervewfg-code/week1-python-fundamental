@@ -1,0 +1,25 @@
+name: Python checks
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          fi
+          pip install pytest
+      - name: Compile all Python files
+        run: python -m compileall .
+      - name: Run tests if present
+        run: |
+          if [ -d tests ]; then
+            python -m pytest -q
+          else
+            echo "No tests directory yet - skipping."
+          fi
